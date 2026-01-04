@@ -51,9 +51,19 @@ const AddNewStudent = ({handleStudentData}) => {
             const result=response.json();
              setLoading(false);
       console.log("successfully saved to the database", result);
+      setStudent({
+         first_name: "",
+    last_name: "",
+    email: "",
+    faculty: "",
+    academic_year: "",
+    semester: "first",
+    status: true,
+
+    })
     } catch (error) {
       console.log("error", error);
-      toast.error("something went wrong while adding student");
+      
     }
   };
 
@@ -80,6 +90,7 @@ const AddNewStudent = ({handleStudentData}) => {
         placeholder="Enter First Name"
         required
         onChange={handleChange}
+       value={student.first_name}
 
       />
     </div>
@@ -94,6 +105,7 @@ const AddNewStudent = ({handleStudentData}) => {
         className="focus:ring-blue-600 font-mono focus:ring-2 focus:outline-none ring-1 ring-gray-500 w-full rounded-lg bg-white px-4 py-2"
         placeholder="Enter Last Name"
         onChange={handleChange}
+        value={student.last_name}
 
         required
       />
@@ -109,6 +121,7 @@ const AddNewStudent = ({handleStudentData}) => {
         className="focus:ring-blue-600 font-mono focus:ring-2 focus:outline-none ring-1 ring-gray-500 w-full rounded-lg bg-white px-4 py-2"
         placeholder="Enter Student Email"
         onChange={handleChange}
+        value={student.email}
 
         required
       />
@@ -122,7 +135,7 @@ const AddNewStudent = ({handleStudentData}) => {
         id="faculty"
         className="ring-1 ring-gray-500 rounded-lg bg-white px-4 py-2 focus:ring-2 focus:ring-blue-600"
         onChange={handleChange}
-
+        value={student.faculty}
         required
       >
         <option value="">Select Faculty</option>
@@ -140,6 +153,7 @@ const AddNewStudent = ({handleStudentData}) => {
         id="academic_year"
         className="ring-1 ring-gray-500 rounded-lg bg-white px-4 py-2 focus:ring-2 focus:ring-blue-600"
         onChange={handleChange}
+        value={student.academic_year}
 
         required
       >
@@ -158,6 +172,7 @@ const AddNewStudent = ({handleStudentData}) => {
         id="semester"
         className="ring-1 ring-gray-500 rounded-lg bg-white px-4 py-2 focus:ring-2 focus:ring-blue-600"
         onChange={handleChange}
+        value={student.semester}
 
       >
         <option value="first">First</option>

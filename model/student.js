@@ -20,12 +20,14 @@ const StudentSchema=new mongoose.Schema({
     
     faculty:{
             type:mongoose.Schema.Types.ObjectId, 
+            // type:String,
             ref:"Faculty",
             required:true, 
 
     }, 
     academic_year:{
         type:mongoose.Schema.Types.ObjectId,
+        // type:String,
         ref:"AcademicYear",
         required:true, 
     },
